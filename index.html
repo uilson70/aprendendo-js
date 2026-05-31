@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcular Números</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    input {
+      width: 150px;
+      height: 35px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      font-size: 15px;
+      cursor: text;
+      margin-left: 20px;
+    }
+
+    button {
+      width: 100px;
+      height: 35px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      color: aliceblue;
+      margin-left: 20px;
+    }
+
+    #btnSomar {
+      background: #667eea;
+    }
+
+    #btnSubtrair {
+      background: rgb(185, 15, 15);
+    }
+
+    #btnMultiplicar {
+      background: rgb(66, 66, 163);
+    }
+
+    #btnDividir {
+      background: rgb(201, 137, 91);
+    }
+
+    #btnLimpar {
+      background: rgb(0, 43, 0);
+    }
+
+    #resultado {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+      font-size: 30px;
+      font-style: italic;
+      color: rgb(55, 0, 0);
+      background-color: rgb(222, 222, 222);
+
+    }
+
+    body.dark {
+      background: #1a1a2e;
+
+    }
+
+    #btnTema {
+      background: linear-gradient(135deg, #54359e 0%, #cb6fb1 100%);
+      color: #333;
+      font-weight: bold;
+    }
+
+    #btnTema:hover {
+      transform: scale(1.08);
+      box-shadow: 0 5px 15px rgba(57, 38, 103, 0.4);
+    }
+
+   
+    #btnTema {
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      color: #333;
+      font-weight: bold;
+      border: 2px solid #667eea;
+    
+    }
+  </style>
+</head>
+
+<body>
+
+  <div>
+    <button id="btnTema">🌙 Tema</button>
+    <input type="number" id="numero1" placeholder="primeiro numero">
+    <input type="number" id="numero2" placeholder="segundo numero">
+
+
+    <button id="btnSomar">Somar</button>
+    <button id="btnSubtrair">Subtrair</button>
+    <button id="btnMultiplicar">Multiplicar</button>
+    <button id="btnDividir">Dividir</button>
+
+    <button id="btnLimpar">Limpar</button>
+    <p id="resultado"></p>
+  </div>
+</body>
+
+<script>
+  let numero1 = document.getElementById("numero1");
+  let numero2 = document.getElementById("numero2");
+  let btnSomar = document.getElementById("btnSomar");
+  let btnSubtrair = document.getElementById("btnSubtrair");
+  
+  let btnMultiplicar = document.getElementById("btnMultiplicar");
+  let btnDividir = document.getElementById("btnDividir");
+  let btnLimpar = document.getElementById("btnLimpar");
+  let resultado = document.getElementById("resultado");
+
+  let btnTema = document.getElementById("btnTema");
+
+  btnTema.addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+
+    // Muda o ícone do botão
+    if (document.body.classList.contains("dark")) {
+      btnTema.textContent = "☀️ Tema";
+    } else {
+      btnTema.textContent = "🌙 Tema";
+    }
+  });
+  function somar() {
+    let valor1 = Number(numero1.value);
+    let valor2 = Number(numero2.value);
+    resultado.textContent = "Resultado: " + (valor1 + valor2);
+  }
+
+  function subtrair() {
+    let valor1 = Number(numero1.value);
+    let valor2 = Number(numero2.value);
+    resultado.textContent = "Resultado: " + (valor1 - valor2);
+  }
+
+  function multiplicar() {
+    let valor1 = Number(numero1.value);
+    let valor2 = Number(numero2.value);
+    resultado.textContent = "Resultado: " + (valor1 * valor2);
+  }
+
+  function dividir() {
+    let valor1 = Number(numero1.value);
+    let valor2 = Number(numero2.value);
+    if (valor2 === 0) {
+      resultado.textContent = "Não pode dividir por zero!";
+      return;
+    }
+    resultado.textContent = "Resultado: " + (valor1 / valor2);
+  }
+
+  function limpar() {
+    numero1.value = "";
+    numero2.value = "";
+    resultado.textContent = "";
+  }
+
+  let ultimaOperacao = somar;
+
+  // Teclado
+  document.addEventListener("keydown", function (evento) {
+    let tecla = evento.key;
+
+    if (tecla === "Enter") {
+      ultimaOperacao();
+    }
+
+    if (tecla === "Escape") {
+      numero1.value = "";
+      numero2.value = "";
+      resultado.textContent = "";  // ✅ Agora está DENTRO do if!
+    }
+  });
+
+
+  // Botões (SÓ UMA VEZ!)
+  btnSomar.addEventListener("click", function () {
+    ultimaOperacao = somar;
+    somar();
+  });
+
+  btnSubtrair.addEventListener("click", function () {
+    ultimaOperacao = subtrair;
+    subtrair();
+  });
+
+  btnMultiplicar.addEventListener("click", function () {
+    ultimaOperacao = multiplicar;
+    multiplicar();
+  });
+
+  btnDividir.addEventListener("click", function () {
+    ultimaOperacao = dividir;
+    dividir();
+  });
+
+  btnLimpar.addEventListener("click", limpar);
+
+
+</script>
+
+</html>
